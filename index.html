@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dicionário de acordes para viola caipira na afinação Cebolão em Ré.">
+<title>Acordes em Cebolão Ré</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: ferramenta de consulta — seletor de tom e tipo no topo, grade de diagramas de braço logo abaixo */
+:root{
+  --bg:#ECEFE8;
+  --surface:#FAFBF7;
+  --ink:#1D2A22;
+  --muted:#5B685F;
+  --line:#C7CEC2;
+  --accent:#9C6F0E;
+  --accent-soft:#F1E3BF;
+  --wood:#D9C9A6;
+  --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111713; --surface:#19211C; --ink:#E5ECE3; --muted:#9AA89E; --line:#344039;
+    --accent:#E2B54B; --accent-soft:#3A3120; --wood:#4A4231; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111713; --surface:#19211C; --ink:#E5ECE3; --muted:#9AA89E; --line:#344039;
+  --accent:#E2B54B; --accent-soft:#3A3120; --wood:#4A4231; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0}
+[hidden]{display:none!important}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:15px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:28px 56px;
+}
+.wrap{max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:28px}
+header{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px}
+.brand h1{font-family:var(--font-display); font-weight:800; font-size:clamp(28px,5vw,44px); line-height:1.02; margin:0; letter-spacing:-0.02em; text-wrap:balance}
+.brand p{margin:6px 0 0; color:var(--muted); max-width:52ch}
+.tuning{display:flex; flex-direction:column; gap:8px; align-items:flex-start}
+.eyebrow{font-size:11px; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); font-weight:600}
+.courses{display:flex; gap:6px; flex-wrap:wrap}
+.course{font-family:var(--font-mono); font-size:12px; border:1px solid var(--line); background:var(--surface); border-radius:6px; padding:4px 8px; display:flex; gap:6px; align-items:baseline}
+.course b{font-weight:600; color:var(--accent)}
+button{font:inherit; color:inherit; cursor:pointer}
+button:focus-visible, input:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.ghost{background:none; border:1px solid var(--line); border-radius:999px; padding:5px 12px; font-size:13px; display:inline-flex; gap:6px; align-items:center}
+.ghost:hover{border-color:var(--ink)}
+
+.picker{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:18px}
+.search{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.search input{flex:1 1 220px; min-width:0; font:inherit; font-size:16px; padding:10px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--ink)}
+.search .hint{font-size:13px; color:var(--muted)}
+.search .err{font-size:13px; color:var(--accent)}
+.row{display:flex; flex-direction:column; gap:8px}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{border:1px solid var(--line); background:var(--bg); border-radius:8px; padding:6px 11px; font-size:14px; min-width:44px; text-align:center; transition:background .12s, border-color .12s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--surface); border-color:var(--ink)}
+.chip.root{font-family:var(--font-display); font-weight:700; font-size:16px}
+.chip small{display:block; font-size:10px; opacity:.7; font-family:var(--font-body); font-weight:500}
+.types{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px 22px}
+
+.result{display:flex; flex-direction:column; gap:18px}
+.result-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:14px 24px}
+.chord-name{font-family:var(--font-display); font-weight:800; font-size:clamp(48px,9vw,84px); line-height:.9; letter-spacing:-0.03em; margin:0}
+.chord-sub{font-size:18px; color:var(--muted); margin:6px 0 0}
+.tones{display:flex; gap:6px; flex-wrap:wrap; margin-top:12px}
+.tone{display:flex; flex-direction:column; align-items:center; border-radius:8px; background:var(--accent-soft); padding:4px 10px; min-width:46px}
+.tone b{font-family:var(--font-display); font-size:17px}
+.tone span{font-family:var(--font-mono); font-size:11px; color:var(--muted)}
+.tone.opt{background:transparent; border:1px dashed var(--line)}
+.actions{display:flex; gap:8px; flex-wrap:wrap}
+
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(176px,1fr)); gap:14px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 12px 14px; display:flex; flex-direction:column; gap:6px; align-items:center}
+.card-top{width:100%; display:flex; justify-content:space-between; align-items:baseline; font-size:12px; color:var(--muted)}
+.card-top b{color:var(--ink); font-weight:600}
+.card svg{width:100%; max-width:170px; height:auto; display:block}
+.card .tab{font-family:var(--font-mono); font-size:13px; letter-spacing:.06em; color:var(--muted)}
+.card .slash{font-size:12px; color:var(--accent); font-weight:600; min-height:18px}
+.play{border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:5px 14px; font-size:13px; display:inline-flex; gap:6px; align-items:center}
+.play:hover{border-color:var(--ink)}
+.play.on{background:var(--ink); color:var(--surface)}
+.empty{padding:24px; border:1px dashed var(--line); border-radius:12px; color:var(--muted)}
+
+.legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px 24px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:18px}
+.legend div{display:flex; gap:10px; align-items:flex-start}
+.legend svg{flex:none}
+
+svg .str{stroke:var(--muted)}
+svg .fret{stroke:var(--line)}
+svg .nut{fill:var(--ink)}
+svg .dot{fill:var(--ink)}
+svg .dot-t{fill:var(--surface); font-family:var(--font-body); font-weight:600; font-size:11px}
+svg .lbl{fill:var(--muted); font-family:var(--font-mono); font-size:10px}
+svg .base{fill:var(--ink); font-family:var(--font-display); font-weight:700; font-size:13px}
+svg .open{fill:none; stroke:var(--ink); stroke-width:1.6}
+svg .mute{stroke:var(--muted); stroke-width:1.8}
+svg .root-ring{fill:none; stroke:var(--accent); stroke-width:2.2}
+svg .board{fill:var(--wood); opacity:.35}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="eyebrow">Dicionário de acordes · viola caipira</div>
+      <h1>Acordes em Cebolão Ré</h1>
+      <p>Escolha o tom e o tipo de acorde. Cada desenho mostra o braço da viola de frente, com o 5º par à esquerda e o 1º par à direita.</p>
+    </div>
+    <div class="tuning">
+      <span class="eyebrow">Afinação (do 5º ao 1º par)</span>
+      <div class="courses" id="courses"></div>
+      <button class="ghost" id="playTuning" type="button">▶ Ouvir afinação</button>
+    </div>
+  </header>
+
+  <section class="picker" aria-label="Escolha do acorde">
+    <form class="search" id="searchForm" autocomplete="off">
+      <input id="q" type="text" placeholder="Digite um acorde: F#m7, Bb7M, G7(9), C°…" aria-label="Buscar acorde">
+      <button class="ghost" type="submit">Buscar</button>
+      <span class="hint" id="msg"></span>
+    </form>
+    <div class="row">
+      <span class="eyebrow">Tom</span>
+      <div class="chips" id="roots"></div>
+    </div>
+    <div class="types" id="types"></div>
+  </section>
+
+  <section class="result" aria-live="polite">
+    <div class="result-head">
+      <div>
+        <h2 class="chord-name" id="cname">D</h2>
+        <p class="chord-sub" id="csub">Ré maior</p>
+        <div class="tones" id="tones"></div>
+      </div>
+      <div class="actions">
+        <button class="ghost" id="lefty" type="button" aria-pressed="false">Canhoto</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="legend">
+      <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" class="dot"/><text x="11" y="15" text-anchor="middle" class="dot-t">2</text></svg><span>Bolinha: casa pressionada. O número é o dedo (1 indicador, 2 médio, 3 anelar, 4 mínimo).</span></div>
+      <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" class="dot"/><circle cx="11" cy="11" r="10" class="root-ring"/></svg><span>Contorno dourado: a nota é a tônica do acorde.</span></div>
+      <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="6" class="open"/></svg><span>Círculo vazio: par solto. Um × indica par que não deve ser tocado.</span></div>
+      <div><svg width="22" height="22" viewBox="0 0 22 22"><rect x="2" y="6" width="18" height="10" rx="5" class="dot"/></svg><span>Barra: o indicador prende vários pares na mesma casa. O número à esquerda indica a casa.</span></div>
+    </div>
+  </section>
+</div>
+
+<script>
+/*ENGINE-START*/
+// Cebolão em Ré: 5º par Lá, 4º Ré, 3º Fá#, 2º Lá, 1º Ré (índice 0 = 5º par)
+const OPEN = [45, 50, 54, 57, 62];          // nota grave de cada par (MIDI)
+const OCTAVE = [true, true, true, false, false]; // pares oitavados x uníssonos
+const COURSE = ['5º', '4º', '3º', '2º', '1º'];
+const MAXF = 15;
+const SHARP = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const FLAT  = ['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const SOL_S = ['Dó','Dó#','Ré','Ré#','Mi','Fá','Fá#','Sol','Sol#','Lá','Lá#','Si'];
+const SOL_F = ['Dó','Ré♭','Ré','Mi♭','Mi','Fá','Sol♭','Sol','Lá♭','Lá','Si♭','Si'];
+const ROOTS = [
+  {pc:0,n:'C'},{pc:1,n:'C#'},{pc:2,n:'D'},{pc:3,n:'Eb'},{pc:4,n:'E'},{pc:5,n:'F'},
+  {pc:6,n:'F#'},{pc:7,n:'G'},{pc:8,n:'G#'},{pc:9,n:'A'},{pc:10,n:'Bb'},{pc:11,n:'B'}
+];
+// t: [semitons, rótulo, opcional?]
+const TYPES = [
+  {id:'maj',  suf:'',      g:'Tríades', name:'maior', t:[[0,'1'],[4,'3'],[7,'5']]},
+  {id:'min',  suf:'m',     g:'Tríades', name:'menor', t:[[0,'1'],[3,'3m'],[7,'5']]},
+  {id:'aug',  suf:'5+',    g:'Tríades', name:'aumentado', t:[[0,'1'],[4,'3'],[8,'5+']]},
+  {id:'p5',   suf:'5',     g:'Tríades', name:'com quinta (sem terça)', t:[[0,'1'],[7,'5']]},
+  {id:'d7',   suf:'7',     g:'Sétimas', name:'com sétima', t:[[0,'1'],[4,'3'],[7,'5',1],[10,'7']]},
+  {id:'maj7', suf:'7M',    g:'Sétimas', name:'com sétima maior', t:[[0,'1'],[4,'3'],[7,'5',1],[11,'7M']]},
+  {id:'m7',   suf:'m7',    g:'Sétimas', name:'menor com sétima', t:[[0,'1'],[3,'3m'],[7,'5',1],[10,'7']]},
+  {id:'mmaj7',suf:'m(7M)', g:'Sétimas', name:'menor com sétima maior', t:[[0,'1'],[3,'3m'],[7,'5',1],[11,'7M']]},
+  {id:'m7b5', suf:'m7(b5)',g:'Sétimas', name:'meio-diminuto', t:[[0,'1'],[3,'3m'],[6,'5b'],[10,'7']]},
+  {id:'dim',  suf:'°',     g:'Sétimas', name:'diminuto', t:[[0,'1'],[3,'3m'],[6,'5b'],[9,'7°']]},
+  {id:'sus4', suf:'4',     g:'Suspensos e sextas', name:'com quarta (sus4)', t:[[0,'1'],[5,'4'],[7,'5']]},
+  {id:'sus2', suf:'sus2',  g:'Suspensos e sextas', name:'com segunda (sus2)', t:[[0,'1'],[2,'2'],[7,'5']]},
+  {id:'d74',  suf:'7(4)',  g:'Suspensos e sextas', name:'com sétima e quarta', t:[[0,'1'],[5,'4'],[7,'5',1],[10,'7']]},
+  {id:'six',  suf:'6',     g:'Suspensos e sextas', name:'com sexta', t:[[0,'1'],[4,'3'],[7,'5',1],[9,'6']]},
+  {id:'m6',   suf:'m6',    g:'Suspensos e sextas', name:'menor com sexta', t:[[0,'1'],[3,'3m'],[7,'5',1],[9,'6']]},
+  {id:'add9', suf:'9',     g:'Nonas', name:'com nona', t:[[0,'1'],[2,'9'],[4,'3'],[7,'5',1]]},
+  {id:'madd9',suf:'m(9)',  g:'Nonas', name:'menor com nona', t:[[0,'1'],[2,'9'],[3,'3m'],[7,'5',1]]},
+  {id:'d79',  suf:'7(9)',  g:'Nonas', name:'com sétima e nona', t:[[0,'1'],[2,'9'],[4,'3'],[7,'5',1],[10,'7']]},
+  {id:'m79',  suf:'m7(9)', g:'Nonas', name:'menor com sétima e nona', t:[[0,'1'],[2,'9'],[3,'3m'],[7,'5',1],[10,'7']]},
+  {id:'maj79',suf:'7M(9)', g:'Nonas', name:'com sétima maior e nona', t:[[0,'1'],[2,'9'],[4,'3'],[7,'5',1],[11,'7M']]},
+  {id:'d7b9', suf:'7(b9)', g:'Nonas', name:'com sétima e nona menor', t:[[0,'1'],[1,'9b'],[4,'3'],[7,'5',1],[10,'7']]},
+];
+const ALIASES = {
+  '':'maj','M':'maj','maj':'maj',
+  'm':'min','min':'min','-':'min',
+  '+':'aug','5+':'aug','aug':'aug','(#5)':'aug','#5':'aug',
+  '5':'p5',
+  '7':'d7',
+  '7M':'maj7','maj7':'maj7','7+':'maj7','M7':'maj7','Δ':'maj7',
+  'm7':'m7','min7':'m7','-7':'m7',
+  'm(7M)':'mmaj7','m7M':'mmaj7','mM7':'mmaj7','m(maj7)':'mmaj7',
+  'm7(b5)':'m7b5','m7b5':'m7b5','ø':'m7b5','m7(5-)':'m7b5',
+  '°':'dim','º':'dim','o':'dim','dim':'dim','dim7':'dim','°7':'dim','º7':'dim',
+  '4':'sus4','sus4':'sus4','sus':'sus4',
+  'sus2':'sus2','2':'sus2',
+  '7(4)':'d74','7sus4':'d74','7/4':'d74','74':'d74',
+  '6':'six','m6':'m6',
+  '9':'add9','add9':'add9','(9)':'add9','add(9)':'add9',
+  'm(9)':'madd9','m9':'madd9','madd9':'madd9','m(add9)':'madd9',
+  '7(9)':'d79','7/9':'d79','79':'d79',
+  'm7(9)':'m79','m7/9':'m79','m79':'m79',
+  '7M(9)':'maj79','7M/9':'maj79','maj9':'maj79',
+  '7(b9)':'d7b9','7(9-)':'d7b9','7b9':'d7b9','7/9-':'d7b9',
+};
+
+function useFlats(rootName){ return /b/.test(rootName) || rootName === 'F'; }
+function noteName(pc, flats){ return (flats ? FLAT : SHARP)[((pc%12)+12)%12]; }
+function solName(pc, flats){ return (flats ? SOL_F : SOL_S)[((pc%12)+12)%12]; }
+
+function fingering(fr){
+  const idx = [0,1,2,3,4].filter(i => fr[i] > 0);
+  const fingers = [0,0,0,0,0];
+  if (!idx.length) return {fingers, barre:null, count:0};
+  const minF = Math.min(...idx.map(i => fr[i]));
+  const atMin = idx.filter(i => fr[i] === minF);
+  const from = atMin[0], to = atMin[atMin.length-1];
+  let barreOk = atMin.length >= 2;
+  for (let i = from; i <= to && barreOk; i++) if (fr[i] < minF) barreOk = false;
+  const assign = (list, first) => {
+    // dedo ~ distância de casas, se couber; senão sequencial
+    let prev = first - 1, ok = true; const tmp = {};
+    for (const i of list){ const f = Math.max(prev+1, fr[i]-minF+first); if (f > 4) { ok = false; break; } tmp[i] = f; prev = f; }
+    if (!ok){ prev = first - 1; for (const i of list){ tmp[i] = ++prev; } }
+    for (const i in tmp) fingers[i] = tmp[i];
+  };
+  const useBarre = barreOk && (idx.length > 4 || atMin.length >= 3);
+  if (useBarre){
+    const rest = idx.filter(i => fr[i] > minF).sort((a,b) => fr[a]-fr[b] || a-b);
+    if (rest.length > 3) return null;
+    atMin.forEach(i => fingers[i] = 1);
+    assign(rest, 2);
+    return {fingers, barre:{fret:minF, from, to}, count:1+rest.length};
+  }
+  if (idx.length > 4) return null;
+  // mesma casa em pares vizinhos com 4 notas: tenta meia-pestana
+  const ord = idx.slice().sort((a,b) => fr[a]-fr[b] || a-b);
+  assign(ord, 1);
+  return {fingers, barre:null, count:idx.length};
+}
+
+function evaluate(frets, root, pcs){
+  const notes = [];
+  frets.forEach((f,i) => { if (f >= 0) notes.push({i, m:OPEN[i]+f, pc:(OPEN[i]+f)%12}); });
+  if (notes.length < 3) return null;
+  const have = new Set(notes.map(n => n.pc));
+  let missOpt = 0;
+  for (const [pc,d] of pcs){ if (!have.has(pc)){ if (d.o) missOpt++; else return null; } }
+  const fg = fingering(frets); if (!fg) return null;
+  const bass = notes.reduce((a,b) => b.m < a.m ? b : a);
+  const bassInt = (bass.pc - root + 12) % 12;
+  const fretted = frets.filter(f => f > 0);
+  const minF = fretted.length ? Math.min(...fretted) : 0;
+  const maxF = fretted.length ? Math.max(...fretted) : 0;
+  const mutes = frets.filter(f => f < 0).length;
+  const opens = frets.filter(f => f === 0).length;
+  let s = 0;
+  if (bassInt !== 0) s += 9;
+  s += minF * 0.9 + Math.max(0, minF - 7) * 1.2 + (maxF - minF) * 1.4 + fg.count * 1.1 + (fg.barre ? 1.5 : 0) + mutes * 4 + missOpt * 2.5;
+  s += (minF > 5 && opens) ? opens * 0.6 : -opens * 0.7;
+  return {frets:frets.slice(), fingers:fg.fingers, barre:fg.barre, score:+s.toFixed(2), bassPc:bass.pc, bassInt, minF, maxF};
+}
+
+function voicings(root, type, limit = 9){
+  const pcs = new Map();
+  type.t.forEach(([s,l,o]) => pcs.set((root+s)%12, {s, l, o:!!o}));
+  const opts = OPEN.map((m,i) => {
+    const a = []; if (i < 2) a.push(-1);
+    for (let f = 0; f <= MAXF; f++) if (pcs.has((m+f)%12)) a.push(f);
+    return a;
+  });
+  const out = [], cur = [];
+  (function rec(i, lo, hi){
+    if (i === 5){ const v = evaluate(cur, root, pcs); if (v) out.push(v); return; }
+    for (const f of opts[i]){
+      if (i === 1 && f === -1 && cur[0] !== -1) continue; // só abafa a partir do 5º par
+      let nlo = lo, nhi = hi;
+      if (f > 0){ nlo = Math.min(lo,f); nhi = Math.max(hi,f); if (nhi - nlo > 3) continue; }
+      cur[i] = f; rec(i+1, nlo, nhi);
+    }
+  })(0, 99, -1);
+  out.sort((a,b) => a.score - b.score);
+  const pick = [];
+  for (const v of out){
+    if (pick.length >= limit) break;
+    if (pick.some(p => p.frets.reduce((d,f,i) => d + (f !== v.frets[i] ? 1 : 0), 0) <= 1)) continue;
+    pick.push(v);
+  }
+  return pick;
+}
+
+function parseChord(text){
+  const s = text.trim().replace(/\s+/g,'').replace(/♯/g,'#').replace(/♭/g,'b');
+  const m = s.match(/^([A-Ga-g])([#b]?)(.*)$/);
+  if (!m) return null;
+  const letter = m[1].toUpperCase();
+  const base = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[letter];
+  const pc = (base + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0) + 12) % 12;
+  let suf = m[3].split('/')[0];
+  let id = ALIASES[suf];
+  if (id === undefined) id = ALIASES[suf.replace(/[()]/g,'')];
+  if (id === undefined) return null;
+  return {pc, rootName: letter + m[2], typeId: id};
+}
+/*ENGINE-END*/
+
+if (typeof document !== 'undefined') (function(){
+  const $ = id => document.getElementById(id);
+  const state = {root:2, rootName:'D', type:'maj', lefty:false};
+  try { state.lefty = localStorage.getItem('viola-lefty') === '1'; } catch(e){}
+
+  // Afinação
+  const flatsT = false;
+  $('courses').innerHTML = OPEN.map((m,i) =>
+    `<span class="course">${COURSE[i]} <b>${noteName(m,flatsT)}</b>${OCTAVE[i] ? '<span style="opacity:.6">8ª</span>' : ''}</span>`).join('');
+
+  // Tons
+  $('roots').innerHTML = ROOTS.map(r =>
+    `<button type="button" class="chip root" data-pc="${r.pc}" data-n="${r.n}" id="root-${r.pc}">${r.n}<small>${solName(r.pc, useFlats(r.n))}</small></button>`).join('');
+  $('roots').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.root = +b.dataset.pc; state.rootName = b.dataset.n; render(true);
+  });
+
+  // Tipos
+  const groups = [...new Set(TYPES.map(t => t.g))];
+  $('types').innerHTML = groups.map(g => `<div class="row"><span class="eyebrow">${g}</span><div class="chips">${
+    TYPES.filter(t => t.g === g).map(t => `<button type="button" class="chip" data-t="${t.id}" id="type-${t.id}" title="${t.name}">${t.suf || 'maior'}</button>`).join('')
+  }</div></div>`).join('');
+  $('types').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.type = b.dataset.t; render(true);
+  });
+
+  // Busca
+  $('searchForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const r = parseChord($('q').value);
+    if (!r){ $('msg').className = 'err'; $('msg').textContent = 'Não reconheci esse acorde. Tente algo como Am7 ou F#7(9).'; return; }
+    const known = ROOTS.find(x => x.pc === r.pc);
+    state.root = r.pc; state.rootName = (r.rootName.length === 2 ? r.rootName : known.n);
+    if (r.rootName.length === 1) state.rootName = r.rootName;
+    state.type = r.typeId; $('msg').textContent = ''; render(true);
+  });
+
+  $('lefty').addEventListener('click', () => {
+    state.lefty = !state.lefty;
+    try { localStorage.setItem('viola-lefty', state.lefty ? '1' : '0'); } catch(e){}
+    render(false);
+  });
+
+  // ---- Diagrama SVG ----
+  function diagram(v, flats, root){
+    const W = 170, H = 214, L = 34, SP = 25, TOP = 44, FH = 30, ROWS = 5;
+    const X = i => state.lefty ? L + (4-i)*SP : L + i*SP;
+    const base = v.maxF <= 5 ? 1 : v.minF;
+    const Y = f => TOP + (f - base + 0.5) * FH;
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diagrama: ${v.frets.map((f,i)=>COURSE[i]+' par '+(f<0?'abafado':f===0?'solto':'casa '+f)).join(', ')}">`;
+    s += `<rect class="board" x="${L-10}" y="${TOP}" width="${SP*4+20}" height="${FH*ROWS}" rx="3"/>`;
+    for (let r = 0; r <= ROWS; r++) s += `<line class="fret" x1="${L-10}" x2="${L+SP*4+10}" y1="${TOP+r*FH}" y2="${TOP+r*FH}" stroke-width="${r===0?1:1.4}"/>`;
+    if (base === 1) s += `<rect class="nut" x="${L-11}" y="${TOP-5}" width="${SP*4+22}" height="6" rx="1.5"/>`;
+    else s += `<text class="base" x="${L-16}" y="${TOP+FH*0.5+5}" text-anchor="end">${base}</text>`;
+    // pares de cordas: oitavados com uma corda mais fina
+    for (let i = 0; i < 5; i++){
+      const x = X(i);
+      s += `<line class="str" x1="${x-2.2}" x2="${x-2.2}" y1="${TOP}" y2="${TOP+FH*ROWS}" stroke-width="${OCTAVE[i]?0.7:1.1}"/>`;
+      s += `<line class="str" x1="${x+2.2}" x2="${x+2.2}" y1="${TOP}" y2="${TOP+FH*ROWS}" stroke-width="${OCTAVE[i]?1.6:1.1}"/>`;
+    }
+    // barra
+    if (v.barre){
+      const x1 = Math.min(X(v.barre.from), X(v.barre.to)) - 10, x2 = Math.max(X(v.barre.from), X(v.barre.to)) + 10;
+      s += `<rect class="dot" x="${x1}" y="${Y(v.barre.fret)-10}" width="${x2-x1}" height="20" rx="10"/>`;
+    }
+    v.frets.forEach((f,i) => {
+      const x = X(i), pc = (OPEN[i] + Math.max(f,0)) % 12, isRoot = f >= 0 && pc === root;
+      if (f < 0) s += `<g class="mute"><line x1="${x-5}" y1="${TOP-24}" x2="${x+5}" y2="${TOP-14}"/><line x1="${x+5}" y1="${TOP-24}" x2="${x-5}" y2="${TOP-14}"/></g>`;
+      else if (f === 0){ s += `<circle class="open" cx="${x}" cy="${TOP-19}" r="5.5"/>`; if (isRoot) s += `<circle class="root-ring" cx="${x}" cy="${TOP-19}" r="8.5"/>`; }
+      else {
+        const inBarre = v.barre && f === v.barre.fret && v.fingers[i] === 1;
+        if (!inBarre) s += `<circle class="dot" cx="${x}" cy="${Y(f)}" r="10"/>`;
+        if (isRoot) s += `<circle class="root-ring" cx="${x}" cy="${Y(f)}" r="12.5"/>`;
+        if (!inBarre || i === (state.lefty ? v.barre.to : v.barre.from))
+          s += `<text class="dot-t" x="${x}" y="${Y(f)+4}" text-anchor="middle">${v.fingers[i]}</text>`;
+      }
+      s += `<text class="lbl" x="${x}" y="${TOP+FH*ROWS+16}" text-anchor="middle">${f < 0 ? '' : noteName(OPEN[i]+f, flats)}</text>`;
+    });
+    return s + '</svg>';
+  }
+
+  // ---- Som (Karplus-Strong, pares oitavados) ----
+  let ctx = null; const cache = new Map();
+  function pluck(midi, detune){
+    const key = midi + ':' + detune;
+    if (cache.has(key)) return cache.get(key);
+    const sr = ctx.sampleRate, freq = 440 * Math.pow(2, (midi - 69) / 12) * Math.pow(2, detune/1200);
+    const len = Math.floor(sr * 2.6), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    const N = Math.max(2, Math.round(sr / freq));
+    for (let n = 0; n < N; n++) d[n] = Math.random() * 2 - 1;
+    const decay = midi < 52 ? 0.997 : 0.995;
+    for (let n = N; n < len; n++) d[n] = decay * 0.5 * (d[n-N] + d[n-N+1 < n ? n-N+1 : n-N]);
+    cache.set(key, buf); return buf;
+  }
+  function ensureCtx(){ if (!ctx){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); } if (ctx.state === 'suspended') ctx.resume(); return true; }
+  function playNotes(list){
+    if (!ensureCtx()) return;
+    const out = ctx.createGain(); out.gain.value = 0.22;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 4200;
+    out.connect(lp).connect(ctx.destination);
+    const t0 = ctx.currentTime + 0.03;
+    list.forEach(([midi, delay]) => {
+      const src = ctx.createBufferSource(); src.buffer = pluck(midi, 0);
+      const g = ctx.createGain(); g.gain.value = midi < 52 ? 0.9 : 0.7;
+      src.connect(g).connect(out); src.start(t0 + delay);
+    });
+  }
+  function strum(frets){
+    const list = []; let k = 0;
+    frets.forEach((f,i) => {
+      if (f < 0) return;
+      const m = OPEN[i] + f, t = k * 0.032;
+      // par: corda fina (oitava acima nos oitavados) toca junto
+      list.push([m, t]); list.push([OCTAVE[i] ? m + 12 : m, t + 0.006]); k++;
+    });
+    playNotes(list);
+  }
+  $('playTuning').addEventListener('click', () => {
+    const list = []; OPEN.forEach((m,i) => { list.push([m, i*0.45]); list.push([OCTAVE[i] ? m+12 : m, i*0.45 + 0.006]); });
+    playNotes(list);
+  });
+
+  // ---- Render ----
+  function render(updateHash){
+    const type = TYPES.find(t => t.id === state.type) || TYPES[0];
+    const flats = useFlats(state.rootName);
+    document.querySelectorAll('#roots .chip').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.pc === state.root)));
+    document.querySelectorAll('#types .chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === type.id)));
+    const name = state.rootName + type.suf;
+    $('cname').textContent = name;
+    $('csub').textContent = `${solName(state.root, flats)} ${type.name}`;
+    $('lefty').setAttribute('aria-pressed', String(state.lefty));
+    $('lefty').textContent = state.lefty ? 'Canhoto ✓' : 'Canhoto';
+    $('tones').innerHTML = type.t.map(([s,l,o]) =>
+      `<span class="tone${o?' opt':''}" title="${o?'pode ser omitida':''}"><b>${noteName(state.root+s, flats)}</b><span>${l}</span></span>`).join('');
+    const vs = voicings(state.root, type);
+    $('grid').innerHTML = vs.length ? vs.map((v,k) => {
+      const where = v.minF === 0 ? 'pares soltos' : `casa ${v.minF}`;
+      const slash = v.bassInt !== 0 ? `${name}/${noteName(v.bassPc, flats)} · baixo em ${noteName(v.bassPc, flats)}` : '';
+      return `<article class="card">
+        <div class="card-top"><b>${k+1}ª posição</b><span>${where}</span></div>
+        ${diagram(v, flats, state.root)}
+        <div class="slash">${slash}</div>
+        <div class="tab" title="Casas do 5º ao 1º par">${v.frets.map(f => f < 0 ? 'x' : f).join(' ')}</div>
+        <button type="button" class="play" data-k="${k}" id="play-${k}">▶ Ouvir</button>
+      </article>`;
+    }).join('') : `<div class="empty">Não encontrei uma posição confortável para ${name} nesta afinação.</div>`;
+    $('grid').onclick = e => {
+      const b = e.target.closest('.play'); if (!b) return;
+      strum(vs[+b.dataset.k].frets);
+      b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 350);
+    };
+    if (updateHash){
+      const h = state.rootName.replace('#','s') + '-' + type.id;
+      try { history.replaceState(null, '', '#' + h); } catch(e){ location.hash = h; }
+    }
+  }
+
+  function fromHash(){
+    const m = (location.hash || '').slice(1).match(/^([A-G])(s|b)?-([a-z0-9]+)$/i);
+    if (!m) return;
+    const r = parseChord(m[1] + (m[2] === 's' ? '#' : m[2] || ''));
+    if (!r || !TYPES.some(t => t.id === m[3])) return;
+    const known = ROOTS.find(x => x.pc === r.pc);
+    state.root = r.pc; state.rootName = r.rootName.length > 1 ? r.rootName : known.n; state.type = m[3];
+  }
+  fromHash();
+  window.addEventListener('hashchange', () => { fromHash(); render(false); });
+  render(false);
+})();
+</script>
+</body>
+</html>
