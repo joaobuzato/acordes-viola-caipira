@@ -7,6 +7,8 @@ Dicionário de acordes para viola caipira na afinação **Cebolão em Ré**
 - Busca por nome do acorde (`F#m7`, `Bb7M`, `G7(9)`…)
 - Diagramas com dedilhado, pestana, tônica destacada e inversões
 - Som de cada posição (síntese de corda dedilhada, com pares oitavados)
+- **Qual é esse acorde?**: monte uma posição no braço e a página diz o nome do
+  acorde, as inversões e as outras leituras possíveis
 - Modo canhoto e link direto para cada acorde (ex.: `#Fs-m7`)
 
 As posições são calculadas pelo próprio código a partir da afinação, então não há

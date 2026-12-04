@@ -20,6 +20,10 @@
   --accent:#9C6F0E;
   --accent-soft:#F1E3BF;
   --wood:#D9C9A6;
+  --board:#E6DAC0;
+  --board-mark:#DCCDAE;
+  --string:#8A8F86;
+  --fretwire:#B7AC94;
   --font-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body:"Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
@@ -28,11 +32,13 @@
   :root:not([data-theme="light"]){
     --bg:#111713; --surface:#19211C; --ink:#E5ECE3; --muted:#9AA89E; --line:#344039;
     --accent:#E2B54B; --accent-soft:#3A3120; --wood:#4A4231; color-scheme:dark;
+    --board:#2B2A22; --board-mark:#35332A; --string:#8E978F; --fretwire:#4E5048;
   }
 }
 :root[data-theme="dark"]{
   --bg:#111713; --surface:#19211C; --ink:#E5ECE3; --muted:#9AA89E; --line:#344039;
   --accent:#E2B54B; --accent-soft:#3A3120; --wood:#4A4231; color-scheme:dark;
+  --board:#2B2A22; --board-mark:#35332A; --string:#8E978F; --fretwire:#4E5048;
 }
 *{box-sizing:border-box}
 html{color-scheme:light}
@@ -110,6 +116,42 @@ svg .open{fill:none; stroke:var(--ink); stroke-width:1.6}
 svg .mute{stroke:var(--muted); stroke-width:1.8}
 svg .root-ring{fill:none; stroke:var(--accent); stroke-width:2.2}
 svg .board{fill:var(--wood); opacity:.35}
+.jump{color:var(--accent); font-weight:600; text-decoration:none; font-size:14px}
+.jump:hover{text-decoration:underline}
+
+/* Descobrir acorde: braço clicável */
+.finder{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:18px; scroll-margin-top:16px}
+.finder h2{font-family:var(--font-display); font-weight:800; font-size:clamp(24px,4vw,32px); line-height:1.1; margin:0; letter-spacing:-0.02em}
+.finder-intro{margin:6px 0 0; color:var(--muted); max-width:64ch}
+.neck-scroll{overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch}
+.neck{display:grid; grid-template-columns:56px 48px repeat(12, minmax(44px,1fr)); min-width:700px}
+.neck.lefty{direction:rtl}
+.neck .num{font-family:var(--font-mono); font-size:11px; color:var(--muted); text-align:center; padding-bottom:6px}
+.neck .num.mark{color:var(--accent); font-weight:600}
+.lab{border:0; background:none; font-family:var(--font-mono); font-size:12px; display:flex; gap:5px; align-items:center; padding:0 6px; border-radius:6px; color:var(--ink); height:42px}
+.lab:hover{background:var(--bg)}
+.lab .x{width:16px; text-align:center; color:var(--muted)}
+.lab.muted .x{color:var(--accent); font-weight:700}
+.lab.muted .nm{color:var(--muted); text-decoration:line-through}
+.cell{position:relative; height:42px; border:0; padding:0; border-radius:0;
+  background-color:var(--board);
+  background-image:linear-gradient(to bottom, transparent calc(50% - 4px), var(--string) calc(50% - 4px), var(--string) calc(50% - 3px), transparent calc(50% - 3px), transparent calc(50% + 2px), var(--string) calc(50% + 2px), var(--string) calc(50% + 3.5px), transparent calc(50% + 3.5px));
+  border-inline-end:2px solid var(--fretwire)}
+.cell.open{background-color:transparent; border-inline-end:6px solid var(--ink)}
+.cell.inlay{background-color:var(--board-mark)}
+.cell.muted-row{opacity:.38}
+.cell .d{position:absolute; inset:0; margin:auto; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; background:var(--ink); color:var(--surface); opacity:0; transform:scale(.6); transition:opacity .12s, transform .12s; pointer-events:none}
+.cell.open .d{background:var(--surface); color:var(--ink); border:2px solid var(--ink)}
+.cell:hover .d{opacity:.22; transform:scale(.9)}
+.cell[aria-pressed="true"] .d{opacity:1; transform:scale(1)}
+.cell.root[aria-pressed="true"] .d{box-shadow:0 0 0 3px var(--surface), 0 0 0 5px var(--accent)}
+.cell:focus-visible{outline:2px solid var(--accent); outline-offset:-2px; z-index:1}
+.answer{display:flex; flex-wrap:wrap; gap:16px 28px; align-items:flex-end; justify-content:space-between}
+.answer .chord-name .bass{font-size:.45em; color:var(--muted); letter-spacing:0; margin-left:2px}
+.answer .alts{font-size:14px; color:var(--muted); margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.alt{border:1px solid var(--line); background:var(--bg); border-radius:999px; padding:2px 10px; font-size:13px; font-weight:600; font-family:var(--font-display)}
+.alt:hover{border-color:var(--ink)}
+.card .btns{display:flex; gap:6px; flex-wrap:wrap; justify-content:center}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -120,6 +162,7 @@ svg .board{fill:var(--wood); opacity:.35}
       <div class="eyebrow">Dicionário de acordes · viola caipira</div>
       <h1>Acordes em Cebolão Ré</h1>
       <p>Escolha o tom e o tipo de acorde. Cada desenho mostra o braço da viola de frente, com o 5º par à esquerda e o 1º par à direita.</p>
+      <p><a class="jump" href="#descobrir">Montou um acorde e não sabe o nome? Descubra aqui ↓</a></p>
     </div>
     <div class="tuning">
       <span class="eyebrow">Afinação (do 5º ao 1º par)</span>
@@ -158,6 +201,30 @@ svg .board{fill:var(--wood); opacity:.35}
       <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" class="dot"/><circle cx="11" cy="11" r="10" class="root-ring"/></svg><span>Contorno dourado: a nota é a tônica do acorde.</span></div>
       <div><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="6" class="open"/></svg><span>Círculo vazio: par solto. Um × indica par que não deve ser tocado.</span></div>
       <div><svg width="22" height="22" viewBox="0 0 22 22"><rect x="2" y="6" width="18" height="10" rx="5" class="dot"/></svg><span>Barra: o indicador prende vários pares na mesma casa. O número à esquerda indica a casa.</span></div>
+    </div>
+  </section>
+
+  <section class="finder" id="descobrir" aria-labelledby="finder-title">
+    <div>
+      <div class="eyebrow">Ao contrário</div>
+      <h2 id="finder-title">Qual é esse acorde?</h2>
+      <p class="finder-intro">Toque nas casas para montar a posição. O 1º par fica em cima, como na tablatura. Tocar de novo numa casa solta o par. Toque no nome do par para abafá-lo.</p>
+    </div>
+    <div class="neck-scroll">
+      <div class="neck" id="neck" role="group" aria-label="Braço da viola"></div>
+    </div>
+    <div class="answer" aria-live="polite">
+      <div>
+        <h3 class="chord-name" id="fname">D</h3>
+        <p class="chord-sub" id="fsub">Ré maior</p>
+        <div class="tones" id="ftones"></div>
+        <div class="alts" id="falts"></div>
+      </div>
+      <div class="actions">
+        <button class="ghost" id="fplay" type="button">▶ Ouvir</button>
+        <button class="ghost" id="fopen" type="button">Ver no dicionário</button>
+        <button class="ghost" id="fclear" type="button">Soltar tudo</button>
+      </div>
     </div>
   </section>
 </div>
@@ -322,6 +389,27 @@ function parseChord(text){
   if (id === undefined) return null;
   return {pc, rootName: letter + m[2], typeId: id};
 }
+
+// Reconhece o acorde a partir das casas de cada par (-1 = abafado)
+function identify(frets){
+  const notes = [];
+  frets.forEach((f,i) => { if (f >= 0) notes.push({i, m:OPEN[i]+f, pc:(OPEN[i]+f)%12}); });
+  if (!notes.length) return {notes, set:new Set(), bass:null, matches:[]};
+  const set = new Set(notes.map(n => n.pc));
+  const bass = notes.reduce((a,b) => b.m < a.m ? b : a).pc;
+  const matches = [];
+  for (const root of set){
+    TYPES.forEach((t, ti) => {
+      const tones = new Map(t.t.map(([s,l,o]) => [(root+s)%12, {l, o:!!o}]));
+      for (const pc of set) if (!tones.has(pc)) return;          // nota que não pertence ao acorde
+      let miss = 0;
+      for (const [pc,d] of tones) if (!set.has(pc)){ if (d.o) miss++; else return; }
+      matches.push({root, type:t, bass, miss, score:(root === bass ? 0 : 10) + miss*3 + ti*0.1});
+    });
+  }
+  matches.sort((a,b) => a.score - b.score);
+  return {notes, set, bass, matches};
+}
 /*ENGINE-END*/
 
 if (typeof document !== 'undefined') (function(){
@@ -459,6 +547,7 @@ if (typeof document !== 'undefined') (function(){
     $('csub').textContent = `${solName(state.root, flats)} ${type.name}`;
     $('lefty').setAttribute('aria-pressed', String(state.lefty));
     $('lefty').textContent = state.lefty ? 'Canhoto ✓' : 'Canhoto';
+    $('neck').classList.toggle('lefty', state.lefty);
     $('tones').innerHTML = type.t.map(([s,l,o]) =>
       `<span class="tone${o?' opt':''}" title="${o?'pode ser omitida':''}"><b>${noteName(state.root+s, flats)}</b><span>${l}</span></span>`).join('');
     const vs = voicings(state.root, type);
@@ -470,11 +559,19 @@ if (typeof document !== 'undefined') (function(){
         ${diagram(v, flats, state.root)}
         <div class="slash">${slash}</div>
         <div class="tab" title="Casas do 5º ao 1º par">${v.frets.map(f => f < 0 ? 'x' : f).join(' ')}</div>
-        <button type="button" class="play" data-k="${k}" id="play-${k}">▶ Ouvir</button>
+        <div class="btns">
+          <button type="button" class="play" data-k="${k}" id="play-${k}">▶ Ouvir</button>
+          <button type="button" class="play mount" data-k="${k}" id="mount-${k}" title="Levar esta posição para o braço de identificação">Montar no braço</button>
+        </div>
       </article>`;
     }).join('') : `<div class="empty">Não encontrei uma posição confortável para ${name} nesta afinação.</div>`;
     $('grid').onclick = e => {
       const b = e.target.closest('.play'); if (!b) return;
+      if (b.classList.contains('mount')){
+        board.frets = vs[+b.dataset.k].frets.slice(); updateFinder();
+        $('descobrir').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+        return;
+      }
       strum(vs[+b.dataset.k].frets);
       b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 350);
     };
@@ -483,6 +580,99 @@ if (typeof document !== 'undefined') (function(){
       try { history.replaceState(null, '', '#' + h); } catch(e){ location.hash = h; }
     }
   }
+
+  // ---- Qual é esse acorde? ----
+  const board = {frets:[0,0,0,0,0], best:null};
+  const NFRETS = 12, INLAYS = [3,5,7,10,12];
+  const ROW_ORDER = [4,3,2,1,0]; // 1º par em cima, como na tablatura
+  function buildNeck(){
+    let h = '<span></span><span class="num">solto</span>';
+    for (let f = 1; f <= NFRETS; f++) h += `<span class="num${INLAYS.includes(f) ? ' mark' : ''}">${f}</span>`;
+    for (const i of ROW_ORDER){
+      h += `<button type="button" class="lab" id="lab-${i}" data-i="${i}" aria-label="${COURSE[i]} par: abafar ou tocar"><span class="x"></span><span class="nm">${COURSE[i]} ${noteName(OPEN[i], false)}</span></button>`;
+      for (let f = 0; f <= NFRETS; f++){
+        const nn = noteName(OPEN[i] + f, false);
+        h += `<button type="button" class="cell${f === 0 ? ' open' : ''}${INLAYS.includes(f) ? ' inlay' : ''}" id="c-${i}-${f}" data-i="${i}" data-f="${f}" aria-label="${COURSE[i]} par, ${f === 0 ? 'solto' : 'casa ' + f}"><span class="d">${nn}</span></button>`;
+      }
+    }
+    $('neck').innerHTML = h;
+  }
+  $('neck').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = +b.dataset.i;
+    if (b.classList.contains('lab')) board.frets[i] = board.frets[i] < 0 ? 0 : -1;
+    else {
+      const f = +b.dataset.f;
+      if (board.frets[i] === f) board.frets[i] = f === 0 ? -1 : 0;
+      else board.frets[i] = f;
+    }
+    updateFinder();
+  });
+  function chordLabel(m){
+    const rn = ROOTS[m.root].n, fl = useFlats(rn);
+    return {rn, fl, base: rn + m.type.suf, bass: m.bass !== m.root ? '/' + noteName(m.bass, fl) : ''};
+  }
+  function updateFinder(){
+    const r = identify(board.frets), best = r.matches[0] || null;
+    board.best = best;
+    const fl = best ? chordLabel(best).fl : false;
+    // braço
+    for (const i of ROW_ORDER){
+      const f = board.frets[i];
+      $('lab-' + i).classList.toggle('muted', f < 0);
+      $('lab-' + i).querySelector('.x').textContent = f < 0 ? '×' : '';
+      for (let k = 0; k <= NFRETS; k++){
+        const c = $(`c-${i}-${k}`), on = f === k;
+        c.setAttribute('aria-pressed', String(on));
+        c.classList.toggle('root', on && best && (OPEN[i] + k) % 12 === best.root);
+        c.querySelector('.d').textContent = noteName(OPEN[i] + k, fl);
+        c.classList.toggle('muted-row', f < 0);
+      }
+    }
+    // resposta
+    $('fopen').hidden = !best;
+    $('fplay').disabled = !r.notes.length;
+    if (!r.notes.length){
+      $('fname').textContent = '—';
+      $('fsub').textContent = 'Todos os pares estão abafados. Toque no nome de um par para soltá-lo.';
+      $('ftones').innerHTML = ''; $('falts').innerHTML = ''; return;
+    }
+    const pcsInOrder = [...new Set(r.notes.slice().sort((a,b) => a.m - b.m).map(n => n.pc))];
+    if (!best){
+      $('fname').textContent = '?';
+      $('fsub').textContent = r.set.size < 2
+        ? 'Só tem uma nota soando. Monte pelo menos duas notas diferentes.'
+        : 'Não encontrei um acorde com exatamente essas notas. Confira se alguma casa saiu errada.';
+      $('ftones').innerHTML = pcsInOrder.map(pc => `<span class="tone opt"><b>${noteName(pc, false)}</b><span>nota</span></span>`).join('');
+      $('falts').innerHTML = ''; return;
+    }
+    const L = chordLabel(best);
+    $('fname').innerHTML = `${L.base}${L.bass ? `<span class="bass">${L.bass}</span>` : ''}`;
+    $('fsub').textContent = `${solName(best.root, L.fl)} ${best.type.name}` + (L.bass ? `, com baixo em ${solName(best.bass, L.fl)}` : '');
+    $('ftones').innerHTML = best.type.t.map(([s,l,o]) => {
+      const pc = (best.root + s) % 12, has = r.set.has(pc);
+      return `<span class="tone${has ? '' : ' opt'}" title="${has ? '' : 'omitida nesta posição'}"><b>${noteName(pc, L.fl)}</b><span>${has ? l : l + ' (falta)'}</span></span>`;
+    }).join('');
+    const seen = new Set([L.base + L.bass]), alts = [];
+    for (const m of r.matches.slice(1)){
+      const a = chordLabel(m), key = a.base + a.bass;
+      if (seen.has(key)) continue; seen.add(key); alts.push({m, key});
+      if (alts.length >= 4) break;
+    }
+    $('falts').innerHTML = alts.length
+      ? `<span>Também pode ser lido como</span>` + alts.map((a,k) => `<button type="button" class="alt" data-k="${k}" id="alt-${k}" title="Ver ${a.key} no dicionário">${a.key}</button>`).join('')
+      : '';
+    $('falts').onclick = e => { const b = e.target.closest('.alt'); if (b) openInDictionary(alts[+b.dataset.k].m); };
+  }
+  function openInDictionary(m){
+    state.root = m.root; state.rootName = ROOTS[m.root].n; state.type = m.type.id; render(true);
+    document.querySelector('.result').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
+  $('fplay').addEventListener('click', () => strum(board.frets));
+  $('fopen').addEventListener('click', () => { if (board.best) openInDictionary(board.best); });
+  $('fclear').addEventListener('click', () => { board.frets = [0,0,0,0,0]; updateFinder(); });
+  buildNeck();
+  updateFinder();
 
   function fromHash(){
     const m = (location.hash || '').slice(1).match(/^([A-G])(s|b)?-([a-z0-9]+)$/i);
